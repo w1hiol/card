@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>w1hiol — Карточка профиля</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0e0e11;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .card {
+      width: 340px;
+      background-color: #16161a;
+      border: 1px solid #2a2a32;
+      border-radius: 24px;
+      padding: 40px 24px 28px;
+      text-align: center;
+      color: #ffffff;
+      transition: 0.3s ease;
+    }
+
+    /* Свечение карточки при наведении */
+    .card:hover {
+      border-color: #7209db;
+      box-shadow: 0 0 35px rgba(114, 9, 219, 0.35);
+      transform: translateY(-5px);
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #5b00b7;
+      margin-bottom: 16px;
+    }
+
+    .nickname {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 0 0 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #9e9ea7;
+      margin: 0 0 20px;
+    }
+
+    /* Капсулы навыков */
+    .skills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      background-color: #232329;
+      color: #d4d4d8;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid #32323a;
+    }
+
+    /* Главная фиолетовая кнопка */
+    .btn {
+      display: block;
+      background-color: #5b00b7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #7209db;
+      box-shadow: 0 4px 20px rgba(114, 9, 219, 0.5);
+    }
+
+    /* Вторая кнопка (JavaScript) */
+    .btn-secondary {
+      width: 100%;
+      background-color: #232329;
+      color: #d4d4d8;
+      border: 1px solid #32323a;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #2c2c34;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="avatar.jpg" alt="Аватар" class="avatar">
+    <h1 class="nickname">w1hiol</h1>
+    <p class="subtitle">future web designer</p>
+
+    <div class="skills">
+      <span class="tag">Figma</span>
+      <span class="tag">HTML/CSS</span>
+      <span class="tag">Design</span>
+    </div>
+
+    <a href="https://t.me/intva    " target="_blank" class="btn">Написать мне</a>
+    <button class="btn-secondary" id="copyBtn">Скопировать ник</button>
+  </div>
+
+  <!-- Скрипт на JavaScript -->
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('w1hiol');
+      copyBtn.textContent = 'Скопировано! ✓';
+      copyBtn.style.borderColor = '#7209db';
+
+      setTimeout(() => {
+        copyBtn.textContent = 'Скопировать ник';
+        copyBtn.style.borderColor = '#32323a';
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
